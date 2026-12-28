@@ -1,8 +1,14 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { AngularMaterialModule } from '../../../angularMaterial.module';
+
 @Component({
   selector: 'app-header',
+  standalone: true,
+  imports: [CommonModule, RouterModule, AngularMaterialModule],
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.css']
 })

@@ -1,0 +1,46 @@
+.demo-page-container {
+    min-height: calc(100vh - 72px - 200px); /* Adjust based on header/footer */
+}
+
+.demo-hero {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+    padding: 80px 0;
+    color: var(--text-inverse);
+}
+
+.demo-hero h1 {
+    margin-top: 0;
+}
+
+.demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 32px;
+}
+
+.demo-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+}
+
+.badge {
+    background-color: rgba(234, 130, 9, 0.1);
+    color: var(--accent-color);
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.icon {
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+.card-footer {
+    margin-top: auto;
+    padding-top: 24px;
+}

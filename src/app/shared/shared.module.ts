@@ -4,8 +4,8 @@ import { FooterComponent } from './../pages/footer/footer.component';
 import { WarningPopUpComponent } from './warning-pop-up/warning-pop-up.component'; // Adjust the path as needed
 
 @NgModule({
-  declarations: [FooterComponent, WarningPopUpComponent],
-  imports: [CommonModule],
+  declarations: [WarningPopUpComponent],
+  imports: [CommonModule, FooterComponent],
   exports: [FooterComponent] // Exporting the FooterComponent
 })
 export class SharedModule {}

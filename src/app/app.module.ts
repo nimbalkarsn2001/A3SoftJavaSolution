@@ -20,9 +20,7 @@ import { AboutusComponent } from './pages/aboutus/aboutus.component';
 @NgModule({ 
   declarations: [
     AppComponent,
-    HeaderComponent,
     HomeComponent,
-    FreedemoComponent,
     ContactComponent,
     LoginComponent,
     SignupComponent,
@@ -37,6 +35,8 @@ import { AboutusComponent } from './pages/aboutus/aboutus.component';
     BrowserAnimationsModule,
     AngularMaterialModule,
     SharedModule,
+    HeaderComponent,
+    FreedemoComponent,
     FormsModule,
     ReactiveFormsModule,
     HttpClientModule
