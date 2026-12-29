@@ -43,11 +43,17 @@
 
         <!-- Auth & Actions -->
         <div class="action-links flex items-center gap-4">
-            <button *ngIf="showButton" mat-icon-button (click)="badgevisibility()" class="notification-btn">
-                <mat-icon matBadgeColor="accent" matBadge="10" [matBadgeHidden]="badgevisible" matBadgeSize="small">notifications</mat-icon>
-            </button>
-            <button mat-button routerLink="/login" class="login-btn font-semibold">Log in</button>
-            <button mat-raised-button color="primary" routerLink="/signup" class="signup-btn">Sign up</button>
+            <ng-container *ngIf="isLoggedIn$ | async; else loggedOutActions">
+                <button mat-icon-button (click)="badgevisibility()" class="notification-btn">
+                    <mat-icon matBadgeColor="accent" matBadge="10" [matBadgeHidden]="badgevisible" matBadgeSize="small">notifications</mat-icon>
+                </button>
+                <span *ngIf="currentUser$ | async as user" class="login-btn font-semibold">{{ user.firstName }}</span>
+                <button mat-raised-button color="primary" (click)="logout()" class="signup-btn">Logout</button>
+            </ng-container>
+            <ng-template #loggedOutActions>
+                <button mat-button routerLink="/login" class="login-btn font-semibold">Log in</button>
+                <button mat-raised-button color="primary" routerLink="/signUp" class="signup-btn">Sign up</button>
+            </ng-template>
         </div>
     </div>
 </mat-toolbar>

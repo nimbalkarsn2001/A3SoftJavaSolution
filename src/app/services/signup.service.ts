@@ -1,25 +1,43 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs'; // Import throwError
+import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
+import { environment } from '../../environments/environment';
 
+export interface SignupRequest {
+  firstName: string;
+  lastName: string;
+  mobileNumber: string;
+  email: string;
+  password: string;
+  confirmpassword: string;
+  addressLineOne: string;
+  addressLineTwo: string;
+  city: string;
+  state: string;
+  country: string;
+  postalCode: string;
+}
+
+export interface SignupResponse {
+  success: boolean;
+  message: string;
+  email?: string;
+}
 
 @Injectable({
   providedIn: 'root'
 })
 export class SignupService {
-  private baseUrl = 'http://localhost:80/signUp'; 
-  constructor(private http: HttpClient) {}
-  signUp(signUpBody: any): Observable<any> {
+  private readonly baseUrl = `${environment.apiBaseUrl}/auth`;
+
+  constructor(private readonly http: HttpClient) {}
+
+  signUp(signUpBody: SignupRequest): Observable<SignupResponse> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-   
-  return this.http.post(`${this.baseUrl}/save`, signUpBody, { headers: headers })
-  .pipe(
-    catchError(this.handleError) // Use catchError for error handling
-  );
+
+    return this.http
+      .post<SignupResponse>(`${this.baseUrl}/signup`, signUpBody, { headers })
+      .pipe(catchError((error: HttpErrorResponse) => throwError(() => error)));
   }
-  private handleError(error: any): Observable<any> {
-    console.error('An error occurred:', error);
-    return throwError(error.message || 'Server error'); 
-}
 }

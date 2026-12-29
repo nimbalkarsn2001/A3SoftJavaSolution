@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { Observable } from 'rxjs';
 import { AngularMaterialModule } from '../../../angularMaterial.module';
+import { AuthStateService, AuthUser } from '../../services/auth-state.service';
 
 @Component({
   selector: 'app-header',
@@ -14,28 +15,29 @@ import { AngularMaterialModule } from '../../../angularMaterial.module';
 })
 export class HeaderComponent {
   badgevisible = false;
-  showButton = false;
-  notificationIcon: string | null = '';
-
   isDrawerOpen = false;
 
-  constructor(private router: Router) {
-    // Initialize notificationIcon from localStorage
-    this.notificationIcon = localStorage.getItem('email');
+  readonly isLoggedIn$: Observable<boolean>;
+  readonly currentUser$: Observable<AuthUser | null>;
 
-    // Check if notificationIcon exists, and set showButton accordingly
-    if (this.notificationIcon) {
-      this.showButton = true;
-    }
+  constructor(
+    private readonly router: Router,
+    private readonly authState: AuthStateService
+  ) {
+    this.isLoggedIn$ = this.authState.isLoggedIn$;
+    this.currentUser$ = this.authState.currentUser$;
   }
-  ngOnInit() {
-    localStorage.removeItem('email');
-  }
+
   isActive(route: string): boolean {
     return this.router.url === route;
   }
 
-  badgevisibility() {
+  badgevisibility(): void {
     this.badgevisible = true;
+  }
+
+  logout(): void {
+    this.authState.logout();
+    this.router.navigate(['/home']);
   }
 }
