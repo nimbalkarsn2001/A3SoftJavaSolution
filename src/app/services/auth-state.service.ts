@@ -60,6 +60,14 @@ export class AuthStateService {
     this.isLoggedInSubject.next(true);
   }
 
+  updateUser(user: AuthUser): void {
+    if (!this.getToken()) {
+      return;
+    }
+    localStorage.setItem(this.userKey, JSON.stringify(user));
+    this.authUserSubject.next(user);
+  }
+
   getToken(): string | null {
     const token = this.readValidToken();
     if (!token && this.isLoggedInSubject.value) {

@@ -8,6 +8,8 @@ import { SignupComponent } from './pages/signup/signup.component';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 import { OtpVerificationComponent } from './pages/otp-verification/otp-verification.component';
 import { AboutusComponent } from './pages/aboutus/aboutus.component';
+import { ProfileComponent } from './pages/profile/profile.component';
+import { authGuard } from './guards/auth.guard';
 
 const routes: Routes = [
   { path: 'home', component: HomeComponent },
@@ -18,6 +20,7 @@ const routes: Routes = [
   { path: 'forgot-password', component:ForgotPasswordComponent },
   { path: 'otp-verification', component:OtpVerificationComponent },
   { path: 'aboutUs', component: AboutusComponent },
+  { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'cource', loadChildren: () => import('./pages/cources/cources.module').then(m => m.CourcesModule) },
   { path: '**', redirectTo: '/home' } // Fallback for unknown routes

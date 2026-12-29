@@ -18,6 +18,7 @@ import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password
 import { OtpVerificationComponent } from './pages/otp-verification/otp-verification.component';
 
 import { AboutusComponent } from './pages/aboutus/aboutus.component';
+import { ProfileComponent } from './pages/profile/profile.component';
 @NgModule({ 
   declarations: [
     AppComponent,
@@ -28,6 +29,7 @@ import { AboutusComponent } from './pages/aboutus/aboutus.component';
     ForgotPasswordComponent,
     OtpVerificationComponent,
     AboutusComponent,
+    ProfileComponent,
     
   ],
   imports: [

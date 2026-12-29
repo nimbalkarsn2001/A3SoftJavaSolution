@@ -47,7 +47,7 @@
                 <button mat-icon-button (click)="badgevisibility()" class="notification-btn">
                     <mat-icon matBadgeColor="accent" matBadge="10" [matBadgeHidden]="badgevisible" matBadgeSize="small">notifications</mat-icon>
                 </button>
-                <span *ngIf="currentUser$ | async as user" class="login-btn font-semibold">{{ user.firstName }}</span>
+                <button *ngIf="currentUser$ | async as user" mat-button routerLink="/profile" class="login-btn font-semibold">{{ user.firstName }}</button>
                 <button mat-raised-button color="primary" (click)="logout()" class="signup-btn">Logout</button>
             </ng-container>
             <ng-template #loggedOutActions>
