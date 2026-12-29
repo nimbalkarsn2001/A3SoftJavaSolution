@@ -7,7 +7,7 @@
             <div class="card-2">
                 <div class="card-1-details">
                     <h2 style="font-size: 15px;margin: 0;">Email Verification</h2>
-                    <form class="example-form">
+                    <div class="example-form">
                         <p class="label-group">Email Address</p>
                         <mat-form-field class="example-full-width">
                             <mat-label>Email</mat-label>
@@ -28,17 +28,22 @@
 
                         <!-- <button class="two" (click)="sendOTP()"> Send </button> -->
                         <div style="margin-top: 20px;" *ngIf="!showOTPInput">
-                            <button class="button-style" (click)="sendOTP()" mat-raised-button>Send OTP</button>
+                            <button type="button" class="button-style" (click)="sendOTP()" [disabled]="isSendingOtp" mat-raised-button>
+                                {{ isSendingOtp ? 'Sending...' : 'Send OTP' }}
+                            </button>
                         </div>
                         <mat-card *ngIf="showOTPInput">
                             <form [formGroup]="otpForm" (ngSubmit)="verifyOTP()">
                                 <mat-form-field appearance="outline">
                                     <mat-label>OTP</mat-label>
-                                    <input matInput formControlName="otp" placeholder="Enter OTP" />
-                                    <mat-error *ngIf="otpForm.get('otp')?.invalid">OTP is required</mat-error>
+                                    <input matInput formControlName="otp" maxlength="6" placeholder="Enter 6-digit OTP" />
+                                    <mat-error *ngIf="otpForm.get('otp')?.hasError('required')">OTP is required</mat-error>
+                                    <mat-error *ngIf="otpForm.get('otp')?.hasError('pattern')">OTP must be 6 digits</mat-error>
                                 </mat-form-field>
                                 <div style="margin-top: 20px;">
-                                    <button class="button-style" mat-raised-button>Verify OTP</button>
+                                    <button type="submit" class="button-style" [disabled]="isVerifyingOtp" mat-raised-button>
+                                        {{ isVerifyingOtp ? 'Verifying...' : 'Verify OTP' }}
+                                    </button>
                                 </div>
                                 <!-- <div class="one">
                                     <button mat-raised-button color="primary" type="submit"
@@ -50,7 +55,7 @@
 
 
 
-                    </form>
+                    </div>
                 </div>
             </div>
             <div>
